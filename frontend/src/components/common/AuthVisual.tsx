@@ -85,7 +85,7 @@ const AuthVisual = () => {
           initial={{ opacity: 0, y: 35 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.3 }}
-          className="relative mt-7 mb-10"
+          className="relative mt-7 mb-16"
         >
           <div
             className="rounded-2xl
@@ -265,7 +265,7 @@ const AuthVisual = () => {
             initial={{ opacity: 0, x: 20 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.7, delay: 1.8 }}
-            className="absolute -bottom-10 right-0
+            className="absolute -bottom-14 right-0
             lg:-right-5 flex items-center gap-3
             bg-[#421827]/90 backdrop-blur-xl
             border border-white/20

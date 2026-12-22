@@ -1,104 +1,46 @@
-import AuthVisual from "./components/common/AuthVisual";
-import Logo from "./components/common/Logo";
-import Button from "./components/ui/Button";
-import Input from "./components/ui/Input";
-
 import {
-  Mail,
-  LockKeyhole,
-  ArrowRight,
-} from "lucide-react";
+  BrowserRouter,
+  Routes,
+  Route,
+  Navigate,
+} from "react-router-dom";
+
+import Login from "./pages/auth/Login";
+import Register from "./pages/auth/Register";
+import ForgotPassword from "./pages/auth/ForgotPassword";
 
 function App() {
   return (
-    <div className="min-h-screen flex bg-background">
+    <BrowserRouter>
+      <Routes>
 
-      {/* Left visual section */}
-      <div className="hidden lg:block lg:w-[55%]">
-        <AuthVisual />
-      </div>
+        <Route
+          path="/"
+          element={<Navigate to="/login" replace />}
+        />
 
-      {/* Right authentication section */}
-      <div
-        className="w-full lg:w-[45%]
-        flex items-center justify-center
-        px-8 py-12"
-      >
-        <div className="w-full max-w-sm">
+        <Route
+          path="/login"
+          element={<Login />}
+        />
 
-          <Logo className="w-40 mb-12" />
+        <Route
+          path="/register"
+          element={<Register />}
+        />
 
-          <h1
-            className="text-3xl font-bold
-            text-heading tracking-tight"
-          >
-            Welcome back
-          </h1>
+        <Route
+          path="/forgot-password"
+          element={<ForgotPassword />}
+        />
 
-          <p className="text-muted mt-2 mb-8 text-sm">
-            Sign in to your Opsora workspace.
-          </p>
+        <Route
+          path="*"
+          element={<Navigate to="/login" replace />}
+        />
 
-          <div className="space-y-5">
-
-            <Input
-              label="Email address"
-              type="email"
-              placeholder="you@company.com"
-              icon={Mail}
-            />
-
-            <Input
-              label="Password"
-              type="password"
-              placeholder="Enter your password"
-              icon={LockKeyhole}
-            />
-
-            <div className="flex items-center justify-between">
-
-              <label
-                className="flex items-center gap-2
-                text-sm text-muted"
-              >
-                <input
-                  type="checkbox"
-                  className="accent-primary w-4 h-4"
-                />
-                Remember me
-              </label>
-
-              <button
-                type="button"
-                className="text-sm font-semibold
-                text-primary hover:underline"
-              >
-                Forgot password?
-              </button>
-
-            </div>
-
-            <Button fullWidth>
-              Sign in
-              <ArrowRight size={17} />
-            </Button>
-
-          </div>
-
-          <p className="text-center text-sm text-muted mt-8">
-            Don't have an account?{" "}
-            <button
-              type="button"
-              className="text-primary font-semibold
-              hover:underline"
-            >
-              Create account
-            </button>
-          </p>
-
-        </div>
-      </div>
-    </div>
+      </Routes>
+    </BrowserRouter>
   );
 }
 

@@ -44,3 +44,13 @@ h1, h2, h3, h4, h5, h6 {
 button {
   cursor: pointer;
 }
+
+/* Browser autofill styling */
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus,
+input:-webkit-autofill:active {
+  -webkit-box-shadow: 0 0 0 1000px #ffffff inset;
+  -webkit-text-fill-color: #302528;
+  caret-color: #792E43;
+}
