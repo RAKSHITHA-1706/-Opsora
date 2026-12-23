@@ -1,3 +1,5 @@
+import { lazy, Suspense } from "react";
+
 import {
   BrowserRouter,
   Routes,
@@ -5,41 +7,130 @@ import {
   Navigate,
 } from "react-router-dom";
 
-import Login from "./pages/auth/Login";
-import Register from "./pages/auth/Register";
-import ForgotPassword from "./pages/auth/ForgotPassword";
+import { LoaderCircle } from "lucide-react";
+
+const Login = lazy(
+  () => import("./pages/auth/Login")
+);
+
+const Register = lazy(
+  () => import("./pages/auth/Register")
+);
+
+const ForgotPassword = lazy(
+  () => import("./pages/auth/ForgotPassword")
+);
+
+const DashboardLayout = lazy(
+  () => import("./components/layout/DashboardLayout")
+);
+
+const Dashboard = lazy(
+  () => import("./pages/dashboard/Dashboard")
+);
+
+const Incidents = lazy(
+  () => import("./pages/incidents/Incidents")
+);
 
 function App() {
   return (
     <BrowserRouter>
-      <Routes>
 
-        <Route
-          path="/"
-          element={<Navigate to="/login" replace />}
-        />
+      <Suspense
+        fallback={
+          <div
+            className="min-h-screen flex
+            items-center justify-center
+            bg-background"
+          >
+            <LoaderCircle
+              size={36}
+              className="animate-spin text-primary"
+            />
+          </div>
+        }
+      >
 
-        <Route
-          path="/login"
-          element={<Login />}
-        />
+        <Routes>
 
-        <Route
-          path="/register"
-          element={<Register />}
-        />
+          {/* Authentication */}
+          <Route
+            path="/"
+            element={<Navigate to="/login" replace />}
+          />
 
-        <Route
-          path="/forgot-password"
-          element={<ForgotPassword />}
-        />
+          <Route path="/login" element={<Login />} />
 
-        <Route
-          path="*"
-          element={<Navigate to="/login" replace />}
-        />
+          <Route
+            path="/register"
+            element={<Register />}
+          />
 
-      </Routes>
+          <Route
+            path="/forgot-password"
+            element={<ForgotPassword />}
+          />
+
+          {/* Dashboard */}
+          <Route element={<DashboardLayout />}>
+
+            <Route
+              path="/dashboard"
+              element={<Dashboard />}
+            />
+
+            <Route
+              path="/incidents"
+              element={<Incidents />}
+            />
+
+            <Route
+              path="/logs"
+              element={<h1>Log Explorer</h1>}
+            />
+
+            <Route
+              path="/analytics"
+              element={<h1>Analytics</h1>}
+            />
+
+            <Route
+              path="/insights"
+              element={<h1>AI Insights</h1>}
+            />
+
+            <Route
+              path="/projects"
+              element={<h1>Projects</h1>}
+            />
+
+            <Route
+              path="/team"
+              element={<h1>Team</h1>}
+            />
+
+            <Route
+              path="/reports"
+              element={<h1>Reports</h1>}
+            />
+
+            <Route
+              path="/settings"
+              element={<h1>Settings</h1>}
+            />
+
+          </Route>
+
+          <Route
+            path="*"
+            element={<Navigate to="/login" replace />}
+          />
+
+        </Routes>
+
+      </Suspense>
+
     </BrowserRouter>
   );
 }
