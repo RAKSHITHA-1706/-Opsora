@@ -54,3 +54,78 @@ input:-webkit-autofill:active {
   -webkit-text-fill-color: #302528;
   caret-color: #792E43;
 }
+
+/* Opsora Log Explorer */
+
+.opsora-console {
+  background: #211b20;
+  color: #ffffff;
+  border: 1px solid #392e35;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 8px 25px rgba(30, 15, 25, 0.12);
+}
+
+.opsora-console > div:first-child,
+.opsora-console > div:last-child {
+  background: #2d242a;
+  color: #ffffff;
+}
+
+.opsora-console > div:nth-child(2) {
+  background: #211b20;
+  max-height: 520px;
+  overflow: auto;
+  font-family: Consolas, monospace;
+  font-size: 12px;
+}
+
+.opsora-console > div:nth-child(2) > div > button {
+  display: grid;
+  grid-template-columns: 20px 90px 70px 150px 1fr;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-width: 760px;
+  padding: 14px 20px;
+  text-align: left;
+  background: transparent;
+  color: #e9e4e7;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  transition: background 0.2s ease;
+}
+
+.opsora-console > div:nth-child(2) > div > button:hover {
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.opsora-console pre {
+  background: #171317;
+  color: #a9d8c4;
+  padding: 16px;
+  border-radius: 10px;
+  overflow-x: auto;
+  line-height: 1.8;
+}
+
+.opsora-console ::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.opsora-console ::-webkit-scrollbar-thumb {
+  background: #795364;
+  border-radius: 10px;
+}
+
+.opsora-console ::-webkit-scrollbar-track {
+  background: #211b20;
+}
+
+.opsora-console > div:nth-child(2) > div {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.opsora-console > div:nth-child(2) > div > button {
+  border-bottom: none;
+}

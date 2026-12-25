@@ -33,6 +33,14 @@ const Incidents = lazy(
   () => import("./pages/incidents/Incidents")
 );
 
+const LogExplorer = lazy(
+  () => import("./pages/logs/LogExplorer")
+);
+
+const Analytics = lazy(
+  () => import("./pages/analytics/Analytics")
+);
+
 function App() {
   return (
     <BrowserRouter>
@@ -54,7 +62,6 @@ function App() {
 
         <Routes>
 
-          {/* Authentication */}
           <Route
             path="/"
             element={<Navigate to="/login" replace />}
@@ -72,7 +79,6 @@ function App() {
             element={<ForgotPassword />}
           />
 
-          {/* Dashboard */}
           <Route element={<DashboardLayout />}>
 
             <Route
@@ -87,12 +93,12 @@ function App() {
 
             <Route
               path="/logs"
-              element={<h1>Log Explorer</h1>}
+              element={<LogExplorer />}
             />
 
             <Route
               path="/analytics"
-              element={<h1>Analytics</h1>}
+              element={<Analytics />}
             />
 
             <Route
