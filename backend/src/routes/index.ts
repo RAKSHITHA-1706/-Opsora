@@ -1,7 +1,10 @@
 import { Router } from "express";
 
+import authRoutes from "../modules/auth/auth.routes.js";
+
 const router = Router();
 
+// Health API
 router.get("/health", (_req, res) => {
   res.status(200).json({
     success: true,
@@ -12,5 +15,8 @@ router.get("/health", (_req, res) => {
     timestamp: new Date().toISOString(),
   });
 });
+
+// Authentication APIs
+router.use("/v1/auth", authRoutes);
 
 export default router;

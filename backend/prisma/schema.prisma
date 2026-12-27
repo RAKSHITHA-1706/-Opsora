@@ -1,0 +1,173 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// ===============================
+// ENUMS
+// ===============================
+
+enum UserRole {
+  OWNER
+  ENGINEER
+  VIEWER
+}
+
+enum UserStatus {
+  ACTIVE
+  INACTIVE
+  SUSPENDED
+}
+
+enum MembershipStatus {
+  ACTIVE
+  REVOKED
+}
+
+enum ProjectStatus {
+  ACTIVE
+  ARCHIVED
+}
+
+enum TokenType {
+  EMAIL_VERIFICATION
+  PASSWORD_RESET
+}
+
+// ===============================
+// USER
+// ===============================
+
+model User {
+  id           String     @id @default(uuid()) @db.Uuid
+  fullName     String
+  email        String     @unique
+  passwordHash String
+  status       UserStatus @default(ACTIVE)
+  verifiedAt   DateTime?
+  lastLoginAt  DateTime?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  memberships Membership[]
+  tokens      AuthToken[]
+
+  @@map("users")
+}
+
+// ===============================
+// WORKSPACE
+// ===============================
+
+model Workspace {
+  id            String @id @default(uuid()) @db.Uuid
+  name          String
+  retentionDays Int    @default(14)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  memberships Membership[]
+  projects    Project[]
+
+  @@map("workspaces")
+}
+
+// ===============================
+// MEMBERSHIP
+// ===============================
+
+model Membership {
+  id          String           @id @default(uuid()) @db.Uuid
+  userId      String           @db.Uuid
+  workspaceId String           @db.Uuid
+  role        UserRole         @default(VIEWER)
+  status      MembershipStatus @default(ACTIVE)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Restrict)
+
+  workspace Workspace @relation(fields: [workspaceId], references: [id], onDelete: Restrict)
+
+  projectAccess ProjectAccess[]
+
+  @@unique([workspaceId, userId])
+  @@unique([workspaceId, id])
+  @@index([userId])
+  @@map("memberships")
+}
+
+// ===============================
+// PROJECT
+// ===============================
+
+model Project {
+  id          String        @id @default(uuid()) @db.Uuid
+  workspaceId String        @db.Uuid
+  name        String
+  description String?
+  status      ProjectStatus @default(ACTIVE)
+
+  errorThreshold     Int   @default(20)
+  minimumRequests    Int   @default(50)
+  errorRateThreshold Float @default(5)
+
+  createdAt  DateTime  @default(now())
+  updatedAt  DateTime  @updatedAt
+  archivedAt DateTime?
+
+  workspace Workspace @relation(fields: [workspaceId], references: [id], onDelete: Restrict)
+
+  projectAccess ProjectAccess[]
+
+  @@unique([workspaceId, name])
+  @@unique([workspaceId, id])
+  @@map("projects")
+}
+
+// ===============================
+// PROJECT ACCESS
+// ===============================
+
+model ProjectAccess {
+  workspaceId  String @db.Uuid
+  membershipId String @db.Uuid
+  projectId    String @db.Uuid
+
+  createdAt DateTime @default(now())
+
+  membership Membership @relation(fields: [workspaceId, membershipId], references: [workspaceId, id], onDelete: Cascade)
+
+  project Project @relation(fields: [workspaceId, projectId], references: [workspaceId, id], onDelete: Cascade)
+
+  @@id([workspaceId, membershipId, projectId])
+  @@index([workspaceId, projectId])
+  @@map("project_access")
+}
+
+// ===============================
+// AUTHENTICATION TOKENS
+// ===============================
+
+model AuthToken {
+  id        String    @id @default(uuid()) @db.Uuid
+  userId    String    @db.Uuid
+  tokenHash String    @unique
+  type      TokenType
+  expiresAt DateTime
+  usedAt    DateTime?
+  createdAt DateTime  @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, type])
+  @@index([expiresAt])
+  @@map("auth_tokens")
+}
