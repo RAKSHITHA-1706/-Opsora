@@ -9,6 +9,9 @@ import {
 
 import { LoaderCircle } from "lucide-react";
 
+import ProtectedRoute from "./routes/ProtectedRoute";
+
+// Public pages
 const Login = lazy(
   () => import("./pages/auth/Login")
 );
@@ -21,10 +24,12 @@ const ForgotPassword = lazy(
   () => import("./pages/auth/ForgotPassword")
 );
 
+// Dashboard layout
 const DashboardLayout = lazy(
   () => import("./components/layout/DashboardLayout")
 );
 
+// Protected pages
 const Dashboard = lazy(
   () => import("./pages/dashboard/Dashboard")
 );
@@ -44,7 +49,6 @@ const Analytics = lazy(
 function App() {
   return (
     <BrowserRouter>
-
       <Suspense
         fallback={
           <div
@@ -59,15 +63,19 @@ function App() {
           </div>
         }
       >
-
         <Routes>
 
+          {/* Default route */}
           <Route
             path="/"
             element={<Navigate to="/login" replace />}
           />
 
-          <Route path="/login" element={<Login />} />
+          {/* Public routes */}
+          <Route
+            path="/login"
+            element={<Login />}
+          />
 
           <Route
             path="/register"
@@ -79,64 +87,71 @@ function App() {
             element={<ForgotPassword />}
           />
 
-          <Route element={<DashboardLayout />}>
+          {/* Protected routes */}
+          <Route element={<ProtectedRoute />}>
 
-            <Route
-              path="/dashboard"
-              element={<Dashboard />}
-            />
+            <Route element={<DashboardLayout />}>
 
-            <Route
-              path="/incidents"
-              element={<Incidents />}
-            />
+              {/* Monitoring */}
+              <Route
+                path="/dashboard"
+                element={<Dashboard />}
+              />
 
-            <Route
-              path="/logs"
-              element={<LogExplorer />}
-            />
+              <Route
+                path="/incidents"
+                element={<Incidents />}
+              />
 
-            <Route
-              path="/analytics"
-              element={<Analytics />}
-            />
+              <Route
+                path="/logs"
+                element={<LogExplorer />}
+              />
 
-            <Route
-              path="/insights"
-              element={<h1>AI Insights</h1>}
-            />
+              {/* Intelligence */}
+              <Route
+                path="/analytics"
+                element={<Analytics />}
+              />
 
-            <Route
-              path="/projects"
-              element={<h1>Projects</h1>}
-            />
+              <Route
+                path="/insights"
+                element={<h1>AI Insights</h1>}
+              />
 
-            <Route
-              path="/team"
-              element={<h1>Team</h1>}
-            />
+              {/* Workspace */}
+              <Route
+                path="/projects"
+                element={<h1>Projects</h1>}
+              />
 
-            <Route
-              path="/reports"
-              element={<h1>Reports</h1>}
-            />
+              <Route
+                path="/team"
+                element={<h1>Team</h1>}
+              />
 
-            <Route
-              path="/settings"
-              element={<h1>Settings</h1>}
-            />
+              <Route
+                path="/reports"
+                element={<h1>Reports</h1>}
+              />
+
+              <Route
+                path="/settings"
+                element={<h1>Settings</h1>}
+              />
+
+            </Route>
 
           </Route>
 
+          {/* Unknown routes */}
           <Route
             path="*"
             element={<Navigate to="/login" replace />}
           />
 
         </Routes>
-
       </Suspense>
-
     </BrowserRouter>
   );
 }
